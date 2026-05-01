@@ -1,31 +1,21 @@
 import PropTypes from "prop-types";
+import {Section, Title, List, Item, Label, Percentage} from "./StatStyled";
 
-function Statistics(props) {
+function Statistics({ title, stats }) {
   return (
-    <section>
-      {props.title ? <h2>{props.title}</h2> : null}
+    <Section>
+      {title && <Title>{title}</Title>}
 
-      <ul>
-        {props.stats.map((item) => (
-          <li key={item.id}>
-            <span>{item.label}</span>
-            <span>{item.percentage}%</span>
-          </li>
+      <List>
+        {stats.map((item) => (
+          <Item key={item.id}>
+            <Label>{item.label}</Label>
+            <Percentage>{item.percentage}%</Percentage>
+          </Item>
         ))}
-      </ul>
-    </section>
+      </List>
+    </Section>
   );
 }
-
-Statistics.propTypes = {
-  title: PropTypes.string,
-  stats: PropTypes.arrayOf(
-    PropTypes.shape({
-      id: PropTypes.string.isRequired,
-      label: PropTypes.string.isRequired,
-      percentage: PropTypes.number.isRequired,
-    })
-  ).isRequired,
-};
 
 export default Statistics;

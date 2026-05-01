@@ -1,23 +1,13 @@
 import PropTypes from "prop-types";
+import {Item, Status, Avatar, Name} from "./FriendsItemStyle";
 
-function FriendListItem({avatar, name, isOnline}) {
+function FriendListItem({ avatar, name, isOnline }) {
   return (
-    <li>
-      <span
-        style={{
-          display: "inline-block",
-          width: 10,
-          height: 10,
-          borderRadius: "50%",
-          backgroundColor: isOnline ? "green" : "red",
-          marginRight: 8,
-        }}
-      ></span>
-
-      <img src={avatar} alt="User avatar" width="48" />
-
-      <p>{name}</p>
-    </li>
+    <Item>
+      <Status $isOnline={isOnline} />
+      <Avatar src={avatar} alt="User avatar" />
+      <Name>{name}</Name>
+    </Item>
   );
 }
 

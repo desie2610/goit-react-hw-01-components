@@ -1,18 +1,14 @@
 import PropTypes from "prop-types";
 import FriendListItem from "../FriendsItem/FriendsItem";
+import {List} from "./FriendsStyle";
 
-function FriendList({friends}) {
+function FriendList({ friends }) {
   return (
-    <ul>
+    <List>
       {friends.map((friend) => (
-        <FriendListItem
-          key={friend.id}
-          avatar={friend.avatar}
-          name={friend.name}
-          isOnline={friend.isOnline}
-        />
+        <FriendListItem key={friend.id} {...friend} />
       ))}
-    </ul>
+    </List>
   );
 }
 
